@@ -315,9 +315,93 @@ if ($category == 'normal') {
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ── Video Banner ── */
+        .video-banner {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .video-banner video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .video-banner .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(18, 51, 43, 0.55) 0%,
+                rgba(18, 51, 43, 0.3) 50%,
+                rgba(246, 240, 228, 0.85) 100%
+            );
+        }
+
+        .video-banner .video-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .video-banner .video-text span {
+            color: #c2a45d;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-family: Georgia, serif;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .video-banner .video-text h2 {
+            color: #f6f0e4;
+            font-size: 2.4rem;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .video-banner { height: 220px; }
+            .video-banner .video-text h2 { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
+
+    <!-- ── Video Banner ── -->
+    <!-- Place your video file in a /videos/ folder and name it cars-banner.mp4   -->
+    <!-- Recommended: short 10-15s loop, muted, compressed under 8MB              -->
+    <div class="video-banner">
+        <video autoplay muted loop playsinline>
+            <source src="videos/cars-banner.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="video-text">
+            <span>Maison Élégance</span>
+            <h2>La Collection</h2>
+        </div>
+    </div>
 
     <main class="cars-page">
         <h1> Nos Voitures</h1>
