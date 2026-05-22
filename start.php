@@ -218,14 +218,14 @@
 
     <div class="carousel-container">
         <div class="carousel-fan">
-            <img src="index/audi-r8.jpg" class="item left" alt="Voiture 1">
-            <img src="index/normal-cars.jpg" class="item left" alt="Voiture 2">
-            <img src="index/toyota-hilux.jpg" class="item left" alt="Voiture 3">
-            <img src="index/toyota-corolla.jpg" class="item active" alt="Voiture 4">
-            <img src="photo/photo5.jpg" class="item right" alt="Voiture 5">
-            <img src="photo/photo6.jpg" class="item right" alt="Voiture 6">
-            <img src="photo/photo7.jpg" class="item right" alt="Voiture 7">
-            <img src="photo/photo8.jpg" class="item right" alt="Voiture 8">
+            <img src="start/audi-r8.jpg" class="item left" alt="Voiture 1">
+            <img src="start/normal-cars.jpg" class="item left" alt="Voiture 2">
+            <img src="start/toyota-hilux.jpg" class="item left" alt="Voiture 3">
+            <img src="start/toyota-corolla.jpg" class="item active" alt="Voiture 4">
+            <img src="start/photo5.jpg" class="item right" alt="Voiture 5">
+            <img src="start/photo6.jpg" class="item right" alt="Voiture 6">
+            <img src="start/photo7.jpg" class="item right" alt="Voiture 7">
+            <img src="start/photo8.jpg" class="item right" alt="Voiture 8">
         </div>
     </div>
 
