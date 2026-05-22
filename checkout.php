@@ -48,13 +48,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['place_order'])) {
                            VALUES ($new_order_id, '$date_today', 'En cours', '$address')";
         mysqli_query($conn, $expedition_sql);
 
-        // 4. Clear the cart
+        // 4. Clear the cart and redirect to success page
         $_SESSION['cart'] = array();
+        $_SESSION['last_order_id'] = $new_order_id;
+        $_SESSION['last_order_address'] = $address;
 
-        echo "<script>
-                alert('Commande passée avec succès ! Numéro de commande : #$new_order_id');
-                window.location.href='index.php';
-              </script>";
+        header("Location: order_success.php");
         exit;
 
     } else {
