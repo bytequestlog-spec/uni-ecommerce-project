@@ -53,7 +53,7 @@ if (!isset($_SESSION['cart'])) {
                                 ?>
                                 <tr>
                                     <td style="display: flex; align-items: center; gap: 15px;">
-                                        <img src="photo/<?php echo htmlspecialchars($product['image']); ?>" 
+                                        <img src="uploads/products/"<?php echo htmlspecialchars($product['image']); ?>" 
                                              width="80" style="border-radius: 5px;">
                                         <strong><?php echo htmlspecialchars($product['name']); ?></strong>
                                     </td>

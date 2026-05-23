@@ -457,11 +457,11 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
             box-shadow: 0 12px 30px rgba(18, 51, 43, 0.08);
         }
 
-        /* ── Video Banner ── */
+    /* ── Video Banner ── */
 .video-banner {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 380px;
     overflow: hidden;
 }
 .video-banner .slide {
@@ -482,7 +482,12 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
 .video-banner .video-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(18,51,43,0.55) 0%, rgba(18,51,43,0.3) 50%, rgba(246,240,228,0.6) 100%);
+    background: linear-gradient(
+        to bottom,
+        rgba(18,51,43,0.35) 0%,
+        rgba(18,51,43,0.1) 40%,
+        rgba(246,240,228,0.45) 100%
+    );
 }
 .video-banner .video-text {
     position: absolute;
@@ -553,10 +558,9 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
 }
 .carousel-dots span.active { background: #c2a45d; }
 @media (max-width: 900px) {
-    .video-banner { height: 180px; }
+    .video-banner { height: 220px; }
     .video-banner .video-text h2 { font-size: 1.5rem; }
 }
-/*--------------------------------------------------------*/
         @media (max-width: 900px) {
             .search-filter {
                 grid-template-columns: 1fr;
@@ -607,7 +611,7 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
         <div class="video-overlay"></div>
         <div class="video-text">
             <span>Maison Élégance</span>
-            <h2>La Collection</h2>
+            <h2>Élégance intemporelle</h2>
         </div>
     </div>
 
@@ -618,7 +622,7 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
         <div class="video-overlay"></div>
         <div class="video-text">
             <span>Maison Élégance</span>
-            <h2>Performance</h2>
+            <h2>Puissance maîtrisée</h2>
         </div>
     </div>
 
@@ -629,7 +633,7 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
         <div class="video-overlay"></div>
         <div class="video-text">
             <span>Maison Élégance</span>
-            <h2>Héritage</h2>
+            <h2>Charme de légende</h2>
         </div>
     </div>
 
@@ -677,7 +681,6 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
 })();
 </script>
 
-<!---------------------------->
 <main class="cars-page">
 
     <div class="page-heading">
@@ -688,6 +691,8 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
             entre distinction classique, performance affirmée et héritage d'exception.
         </p>
     </div>
+
+ <!------------------search---------------->
 
     <div class="search-box">
         <form method="GET" action="cars.php" class="search-filter">
@@ -713,7 +718,7 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
             <button type="submit">Rechercher</button>
         </form>
     </div>
-
+<!----------------button---------------->
     <div class="cars-category-links">
         <a href="cars.php<?php echo $sort_param; ?>"
            class="<?php echo empty($category) ? 'active' : ''; ?>">
@@ -770,7 +775,7 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
 
             <?php while ($car = mysqli_fetch_assoc($result)): ?>
                 <?php
-                $image_path = 'car/' . ($car['image'] ?? '');
+                $image_path = 'uploads/products/' . ($car['image'] ?? '');
                 $image_exists = !empty($car['image']) && file_exists($image_path);
 
                 if ($car['idcategorie'] == 1) {

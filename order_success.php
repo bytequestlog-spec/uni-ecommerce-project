@@ -307,7 +307,7 @@ unset($_SESSION['last_order_address']);
                     <?php foreach ($items as $item): ?>
                         <tr>
                             <td>
-                                <img src="photo/<?php echo htmlspecialchars($item['image']); ?>"
+                                <img src="uploads/products/<?php echo htmlspecialchars($item['image']); ?>"
                                      alt="<?php echo htmlspecialchars($item['name']); ?>">
                                 <strong><?php echo htmlspecialchars($item['name']); ?></strong>
                             </td>

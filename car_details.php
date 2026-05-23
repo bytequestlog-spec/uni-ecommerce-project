@@ -86,7 +86,7 @@ if (isset($_POST['add_to_selection'])) {
     $message = 'Ajouté à votre sélection avec succès !';
 }
 
-$image_path = 'car/' . ($car['image'] ?? '');
+$image_path = 'uploads/products/' . ($car['image'] ?? '');
 $image_exists = !empty($car['image']) && file_exists($image_path);
 ?>
 
@@ -751,7 +751,7 @@ $image_exists = !empty($car['image']) && file_exists($image_path);
 
         <div class="related-grid">
             <?php while ($related = mysqli_fetch_assoc($related_result)): 
-                $rel_image_path = 'car/' . ($related['image'] ?? '');
+                $rel_image_path = 'uploads/products/' . ($related['image'] ?? '');
                 $rel_image_exists = !empty($related['image']) && file_exists($rel_image_path);
             ?>
             <a href="car_details.php?id=<?php echo $related['id']; ?>" class="related-card">

@@ -73,7 +73,7 @@ if (!empty($_SESSION['cart']) && isset($conn)) {
         <?php else: ?>
             <?php foreach ($sidebar_items as $item): ?>
                 <div class="cs-item">
-                    <img src="<?php echo $prefix . 'photo/' . htmlspecialchars($item['image']); ?>"
+                    <img src="<?php echo $prefix . 'uploads/products/' . htmlspecialchars($item['image']); ?>"
                          alt="<?php echo htmlspecialchars($item['name']); ?>">
                     <div class="cs-item-info">
                         <p class="cs-item-name"><?php echo htmlspecialchars($item['name']); ?></p>
