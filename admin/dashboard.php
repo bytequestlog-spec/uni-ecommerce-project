@@ -31,7 +31,7 @@ include '../auth_admin.php';
             <span>Ouvrir</span>
         </a>
 
-        <a href="products.php" class="dashboard-card">
+        <a href="manage_products.php" class="dashboard-card">
             <h3>Produits</h3>
             <p>Ajouter, modifier ou supprimer les véhicules proposés.</p>
             <span>Ouvrir</span>

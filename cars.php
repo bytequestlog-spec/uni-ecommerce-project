@@ -461,33 +461,29 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
 .video-banner {
     position: relative;
     width: 100%;
-    height: 320px;
+    height: 250px;
     overflow: hidden;
 }
-
+.video-banner .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+.video-banner .slide.active { opacity: 1; }
 .video-banner video {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: auto;
+    min-width: 100%; min-height: 100%;
+    width: auto; height: auto;
     object-fit: cover;
 }
-
 .video-banner .video-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(18, 51, 43, 0.55) 0%,
-        rgba(18, 51, 43, 0.3) 50%,
-        rgba(246, 240, 228, 0.6) 100%
-    );
+    background: linear-gradient(to bottom, rgba(18,51,43,0.55) 0%, rgba(18,51,43,0.3) 50%, rgba(246,240,228,0.6) 100%);
 }
-
 .video-banner .video-text {
     position: absolute;
     inset: 0;
@@ -498,7 +494,6 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
     text-align: center;
     padding: 20px;
 }
-
 .video-banner .video-text span {
     color: #c2a45d;
     font-size: 12px;
@@ -509,7 +504,6 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
     margin-bottom: 12px;
     display: block;
 }
-
 .video-banner .video-text h2 {
     color: #f6f0e4;
     font-size: 2.4rem;
@@ -520,12 +514,49 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
     margin: 0;
     text-shadow: 0 2px 12px rgba(0,0,0,0.4);
 }
-
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(194,164,93,0.2);
+    border: 1px solid rgba(194,164,93,0.5);
+    color: #c2a45d;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.3s;
+}
+.carousel-arrow:hover { background: rgba(194,164,93,0.45); }
+.carousel-arrow.prev { left: 20px; }
+.carousel-arrow.next { right: 20px; }
+.carousel-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+.carousel-dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(194,164,93,0.4);
+    cursor: pointer;
+    transition: background 0.3s;
+    display: block;
+}
+.carousel-dots span.active { background: #c2a45d; }
 @media (max-width: 900px) {
-    .video-banner { height: 220px; }
+    .video-banner { height: 180px; }
     .video-banner .video-text h2 { font-size: 1.5rem; }
 }
-
+/*--------------------------------------------------------*/
         @media (max-width: 900px) {
             .search-filter {
                 grid-template-columns: 1fr;
@@ -568,16 +599,85 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
 <!-- video banner feature-->
  
 <div class="video-banner">
-    <video autoplay muted loop playsinline>
-        <source src="videos/cars-banner.mp4" type="video/mp4">
-    </video>
-    <div class="video-overlay"></div>
-    <div class="video-text">
-        <span>Maison Élégance</span>
-        <h2>La Collection</h2>
+
+    <div class="slide active">
+        <video autoplay muted loop playsinline>
+            <source src="videos/cars-banner-1.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="video-text">
+            <span>Maison Élégance</span>
+            <h2>La Collection</h2>
+        </div>
     </div>
+
+    <div class="slide">
+        <video muted loop playsinline>
+            <source src="videos/cars-banner-2.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="video-text">
+            <span>Maison Élégance</span>
+            <h2>Performance</h2>
+        </div>
+    </div>
+
+    <div class="slide">
+        <video muted loop playsinline>
+            <source src="videos/cars-banner-3.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="video-text">
+            <span>Maison Élégance</span>
+            <h2>Héritage</h2>
+        </div>
+    </div>
+
+    <button class="carousel-arrow prev" onclick="changeSlide(-1)">&#8249;</button>
+    <button class="carousel-arrow next" onclick="changeSlide(1)">&#8250;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
 </div>
 
+<script>
+(function() {
+    const slides = document.querySelectorAll('.video-banner .slide');
+    const dotsContainer = document.getElementById('carouselDots');
+    let current = 0;
+    let timer;
+
+    slides.forEach((_, i) => {
+        const dot = document.createElement('span');
+        if (i === 0) dot.classList.add('active');
+        dot.onclick = () => goTo(i);
+        dotsContainer.appendChild(dot);
+    });
+
+    function goTo(n) {
+        const prev = current;
+        current = (n + slides.length) % slides.length;
+        slides[prev].classList.remove('active');
+        slides[current].classList.add('active');
+        const video = slides[current].querySelector('video');
+        if (video) { video.currentTime = 0; video.play(); }
+        dotsContainer.querySelectorAll('span').forEach((d, i) => {
+            d.classList.toggle('active', i === current);
+        });
+        resetTimer();
+    }
+
+    function changeSlide(dir) { goTo(current + dir); }
+    window.changeSlide = changeSlide;
+
+    function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goTo(current + 1), 6000);
+    }
+
+    resetTimer();
+})();
+</script>
+
+<!---------------------------->
 <main class="cars-page">
 
     <div class="page-heading">

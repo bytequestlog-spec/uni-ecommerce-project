@@ -8,7 +8,7 @@ $base = (strpos(str_replace('\\', '/', $_SERVER['PHP_SELF']), '/admin/') !== fal
 
 <nav class="navbar">
     <div class="logo">
-        <a href="<?php echo $base; ?>index.php">Maison Élégance</a>
+        <a href="<?php echo $base; ?>start.php">Maison Élégance</a>
     </div>
 
     <ul class="nav-links">
