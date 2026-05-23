@@ -344,9 +344,7 @@ body { font-family: Georgia, 'Times New Roman', serif; background: var(--cream);
     <div class="actions">
       <button type="submit" class="btn btn-primary">✓ Enregistrer les modifications</button>
       <a href="admin/dashboard.php" class="btn btn-secondary">Annuler</a>
-      <a href="delete_product.php?id=<?= $id ?>&confirm=1"
-         class="btn btn-danger"
-         onclick="return confirm('Supprimer ce véhicule définitivement ?')">
+      <a href="delete_product.php?id=<?= $id ?>">
         ✕ Supprimer
       </a>
     </div>

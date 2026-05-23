@@ -606,7 +606,7 @@ $subcat_param = (!empty($subcategory) && $category == 'normal') ? '&subcategory=
 
     <div class="slide active">
         <video autoplay muted loop playsinline>
-            <source src="videos/cars-banner-1.mp4" type="video/mp4">
+            <source src="videos/cars-banner-11.mp4" type="video/mp4">
         </video>
         <div class="video-overlay"></div>
         <div class="video-text">

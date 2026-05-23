@@ -39,6 +39,7 @@ if (!$result) {
                     <th>Nom complet</th>
                     <th>Email</th>
                     <th>Téléphone</th>
+                    <th>Adresse</th>
                     <th>Rôle</th>
                 </tr>
             </thead>
@@ -50,12 +51,13 @@ if (!$result) {
                             <td><?php echo htmlspecialchars($row['name']); ?></td>
                             <td><?php echo htmlspecialchars($row['email']); ?></td>
                             <td><?php echo htmlspecialchars($row['phone']); ?></td>
+                            <td><?php echo htmlspecialchars($row['address']); ?></td>
                             <td><span class="status-badge"><?php echo htmlspecialchars($row['role']); ?></span></td>
                         </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="5" style="text-align:center;">Aucun client inscrit.</td>
+                        <td colspan="6" style="text-align:center;">Aucun client inscrit.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>

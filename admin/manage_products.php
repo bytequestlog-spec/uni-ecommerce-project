@@ -398,7 +398,7 @@ td {
 
                     <td>
                         <span class="price">
-                            <?= number_format((float)$p['price'], 0, ',', ' ') ?> $
+                            <?= number_format((float)$p['price'], 0, ',', ' ') ?> €
                         </span>
                     </td>
 
@@ -419,8 +419,7 @@ td {
                                
                             
                            <a href="../delete_product.php?id=<?= $p['id'] ?>"
-                               class="btn-delete"
-                               onclick="return confirm('Supprimer <?= htmlspecialchars(addslashes($p['name'])) ?> ?')">
+                               class="btn-delete">
                                 ✕ Supprimer
                             </a>
                         </div>
