@@ -1,8 +1,8 @@
 <?php
-    $servername = "127.0.0.1:3308"; //
+    $servername = "localhost"; //127.0.0.1:3308
     $user = "root";
-    $password = "MyNewPassword";
-    $dbname = "maison_elegance";
+    $password = "";
+    $dbname = "MaisonElegance";//maison_elegance
 
     $conn = mysqli_connect($servername, $user, $password, $dbname);
 
