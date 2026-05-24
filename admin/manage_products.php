@@ -4,8 +4,8 @@
 // =============================================
 
 session_start();
+include '../navbar.php';
 include '../connect.php';
-
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     header('Location: login.php');
     exit;
@@ -37,6 +37,7 @@ $total = count($products);
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gérer les véhicules — Maison Élégance</title>
+ <link rel="stylesheet" href="../style.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -57,7 +58,7 @@ body {
     min-height: 100vh;
 }
 
-/* ── Navbar ── */
+/* ── Navbar ── 
 .navbar {
     background: var(--dark);
     padding: 14px 40px;
@@ -84,7 +85,7 @@ body {
     transition: .2s;
 }
 .navbar .back-link:hover { opacity: 1; color: var(--gold); }
-
+*/
 /* ── Page ── */
 .page {
     max-width: 1100px;
@@ -320,11 +321,12 @@ td {
 </head>
 <body>
 
-<!-- Navbar -->
+<!-- Navbar 
 <nav class="navbar">
     <a href="index.php" class="logo">Maison Élégance</a>
     <a href="dashboard.php" class="back-link">← Tableau de bord</a>
 </nav>
+-->
 
 <!-- Page -->
 <main class="page">
