@@ -1,0 +1,259 @@
+DROP DATABASE IF EXISTS MaisonElegance;
+CREATE DATABASE MaisonElegance CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE MaisonElegance;
+
+-- 1. Create the Users table
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    email VARCHAR(50) UNIQUE,
+    password VARCHAR(255),
+    phone VARCHAR(20),
+    address VARCHAR(100),
+    role VARCHAR(20) DEFAULT 'customer'
+);
+
+-- إدخال المستخدمين بكلمات مرور بسيطة جداً
+INSERT INTO users (name, email, password, phone, address, role) VALUES
+('Ahmed Benali', 'ahmed@gmail.com', 'ahmed123', '0550000001', 'Alger', 'customer'),
+('Sara Boukhacha', 'sara@gmail.com', 'sara123', '0550000002', 'Oran', 'customer'),
+('Yacine Khelifi', 'yacine@gmail.com', 'yacine123', '0550000003', 'Constantine', 'customer'),
+('Nour Djebbar', 'nour@gmail.com', 'nour123', '0550000004', 'Annaba', 'customer'),
+('Omar Mokhtari', 'omar@gmail.com', 'omar123', '0550000005', 'Blida', 'customer'),
+('Zineb Seba', 'zineb@gmail.com', 'zineb123', '0550000006', 'Setif', 'customer'),
+('Meriam Abdalaziz', 'meriam@gmail.com', 'meriam123', '0550000007', 'Batna', 'customer'),
+('Imane Rezig', 'imane@gmail.com', 'imane123', '0550000008', 'Bejaia', 'customer'),
+('Ilhem Dadi', 'ilhem@gmail.com', 'ilhem123', '0550000009', 'Tlemcen', 'customer'),
+('Fateh Saidi', 'fateh@gmail.com', 'fateh123', '0550000010', 'Djelfa', 'customer'),
+('Admin Mode', 'admin@maisonelegance.com', 'admin2026', '0550000000', 'Alger', 'admin');
+
+
+-- 2. TABLE CATEGORIES
+CREATE TABLE categories (
+    idcategorie INT PRIMARY KEY AUTO_INCREMENT,
+    nomcategorie VARCHAR(50)
+);
+
+INSERT INTO categories (nomcategorie) VALUES
+('Classiques'),
+('Performance'),
+('Héritage');
+
+
+-- 3. TABLE SUBCATEGORIES
+CREATE TABLE subcategories (
+    idsub INT PRIMARY KEY AUTO_INCREMENT,
+    nomsub VARCHAR(50),
+    idcategorie INT,
+    FOREIGN KEY (idcategorie) REFERENCES categories(idcategorie)
+);
+
+INSERT INTO subcategories (nomsub, idcategorie) VALUES
+('Compact', 1),
+('Sedan', 1),
+('SUV', 1),
+('Pickup', 1),
+('Luxury', 1);
+
+
+-- 4. TABLE PRODUCTS
+CREATE TABLE products (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    brand VARCHAR(50),
+    price DECIMAL(10,2),
+    image VARCHAR(255),
+    idcategorie INT,
+    idsub INT,
+    FOREIGN KEY (idcategorie) REFERENCES categories(idcategorie),
+    FOREIGN KEY (idsub) REFERENCES subcategories(idsub)
+);
+
+INSERT INTO products (name, brand, price, image, idcategorie, idsub) VALUES
+-- 🚗 Classiques (Compact)
+('i10', 'Hyundai', 12000.00, 'hyundai-i10.jpg', 1, 1),
+('Picanto', 'Kia', 13000.00, 'kia-picanto.jpg', 1, 1),
+
+-- 🚗 Classiques (Sedan)
+('Corolla', 'Toyota', 25000.00, 'toyota-corolla.jpg', 1, 2),
+('C-Class', 'Mercedes', 45000.00, 'mercedes-cclass.jpg', 1, 2),
+
+-- 🚙 Classiques (SUV)
+('Tucson', 'Hyundai', 30000.00, 'hyundai-tucson.jpg', 1, 3),
+('X5', 'BMW', 70000.00, 'bmw-x5.jpg', 1, 3),
+
+-- 🚚 Classiques (Pickup)
+('Hilux', 'Toyota', 35000.00, 'toyota-hilux.jpg', 1, 4),
+('Ranger', 'Ford', 40000.00, 'ford-ranger.jpg', 1, 4),
+
+-- 💎 Classiques (Luxury)
+('S-Class', 'Mercedes', 120000.00, 'mercedes-sclass.jpg', 1, 5),
+('7 Series', 'BMW', 115000.00, 'bmw-7series.jpg', 1, 5),
+
+-- 🏎️ Performance
+('911', 'Porsche', 150000.00, 'porsche-911.jpg', 2, NULL),
+('R8', 'Audi', 170000.00, 'audi-r8.jpg', 2, NULL),
+
+-- 🏆 Héritage
+('Mustang 1969', 'Ford', 200000.00, 'ford-mustang-1969.jpg', 3, NULL),
+('E-Type 1961', 'Jaguar', 300000.00, 'jaguar-etype-1961.jpg', 3, NULL);
+
+
+-- 5. TABLE DETAILS_CAR
+CREATE TABLE DETAILS_CAR (
+    id_detail INT PRIMARY KEY AUTO_INCREMENT,
+    id_product INT UNIQUE, 
+    moteur VARCHAR(50),    
+    transmission VARCHAR(20), 
+    carburant VARCHAR(20),  
+    puissance INT,         
+    couleur VARCHAR(30),   
+    FOREIGN KEY (id_product) REFERENCES products(id) ON DELETE CASCADE
+);
+
+
+INSERT INTO DETAILS_CAR (id_product, moteur, transmission, carburant, puissance, couleur) VALUES
+-- 🚗 Classiques (Compact)
+(1, '1.0L 3-cylindres', 'Manuelle', 'Essence', 67, 'Gris Métallisé'),    -- i10
+(2, '1.2L 4-cylindres', 'Automatique', 'Essence', 84, 'Rouge Rubis'),    -- Picanto
+
+-- 🚗 Classiques (Sedan)
+(3, '1.8L 4-cylindres', 'Automatique', 'Essence', 138, 'Blanc Nacré'),   -- Corolla
+(4, '2.0L 4-cylindres Turbo', 'Automatique', 'Essence', 255, 'Noir Obsidienne'), -- C-Class
+
+-- 🚙 Classiques (SUV)
+(5, '2.0L 4-cylindres', 'Automatique', 'Essence', 156, 'Bleu Nuit'),     -- Tucson
+(6, '3.0L Turbo V6', 'Automatique', 'Diesel', 375, 'Gris Centenaire'),    -- X5
+
+-- 🚚 Classiques (Pickup)
+(7, '2.8L Turbo Diesel', 'Manuelle', 'Diesel', 204, 'Blanc Polaire'),    -- Hilux
+(8, '2.0L Bi-Turbo', 'Automatique', 'Diesel', 210, 'Gris Alunite'),      -- Ranger
+
+-- 💎 Classiques (Luxury)
+(9, '3.0L 6-cylindres Turbo', 'Automatique', 'Essence', 429, 'Argent Iridié'), -- S-Class
+(10, '4.4L Twin-Turbo V8', 'Automatique', 'Essence', 536, 'Noir Impérial'), -- 7 Series 
+
+-- 🏎️ Performance
+(11, '3.0L Flat-6 Twin-Turbo', 'Automatique', 'Essence', 379, 'Craie / Blanc Pur'), -- 911
+(12, '5.2L V10 Atmo', 'Automatique', 'Essence', 610, 'Jaune Vegas'),     -- R8
+
+-- 🏆 Héritage
+(13, '4.7L V8 Vintge', 'Manuelle', 'Essence', 290, 'Rouge Classique'),    -- Mustang 1969
+(14, '3.8L 6-cylindres en ligne', 'Manuelle', 'Essence', 265, 'Vert Anglais / British Green'); -- E-Type 1961           
+
+
+-- 6. TABLE COMMANDES
+CREATE TABLE COMMANDES (
+    IdCommande INT PRIMARY KEY AUTO_INCREMENT,
+    DateCommande DATE,
+    StatutCommande VARCHAR(15),
+    id_user INT, 
+    FOREIGN KEY (id_user) REFERENCES users(id) ON DELETE CASCADE
+);
+
+INSERT INTO COMMANDES (DateCommande, StatutCommande, id_user) VALUES
+('2026-05-01', 'En cours', 1),
+('2026-05-01', 'Livrée', 2),
+('2026-05-02', 'En cours', 3),
+('2026-05-02', 'Livrée', 4),
+('2026-05-03', 'En cours', 5),
+('2026-05-03', 'Livrée', 6),
+('2026-05-04', 'En cours', 7),
+('2026-05-04', 'Livrée', 8),
+('2026-05-05', 'En cours', 9),
+('2026-05-05', 'Livrée', 10);
+
+
+-- 7. TABLE LIGNECOMMANDE
+CREATE TABLE LIGNECOMMANDE (
+    IdLigne INT PRIMARY KEY AUTO_INCREMENT,
+    IdCommande INT,
+    id INT,
+    Quantite INT,
+    PrixUnitaire DECIMAL(10,2),
+    FOREIGN KEY (IdCommande) REFERENCES COMMANDES(IdCommande) ON DELETE CASCADE,
+    FOREIGN KEY (id) REFERENCES products(id)
+);
+
+INSERT INTO LIGNECOMMANDE (IdCommande, id, Quantite, PrixUnitaire) VALUES
+(1, 5, 1, 30000.00),   
+(2, 3, 1, 25000.00),   
+(3, 8, 1, 40000.00),   
+(4, 7, 1, 35000.00),   
+(5, 6, 2, 70000.00),   
+(6, 1, 1, 12000.00),   
+(7, 4, 1, 45000.00),   
+(8, 9, 1, 120000.00),  
+(9, 2, 2, 13000.00),   
+(10, 10, 1, 115000.00);
+
+
+-- 8. TABLE EXPEDITION
+CREATE TABLE EXPEDITION (
+    IdExpedition INT PRIMARY KEY AUTO_INCREMENT,
+    IdCommande INT UNIQUE, 
+    DateExpedition DATE,
+    StatutExpedition VARCHAR(15),
+    AddresseLivraison VARCHAR(50),
+    FOREIGN KEY (IdCommande) REFERENCES COMMANDES(IdCommande) ON DELETE CASCADE
+);
+
+INSERT INTO EXPEDITION (IdCommande, DateExpedition, StatutExpedition, AddresseLivraison) VALUES
+(1, '2026-05-02', 'En cours', 'Alger'),       
+(2, '2026-05-02', 'Livrée', 'Oran'),
+(3, '2026-05-03', 'Livrée', 'Constantine'),
+(4, '2026-05-03', 'En cours', 'Annaba'),
+(5, '2026-05-04', 'Livrée', 'Blida'),
+(6, '2026-05-04', 'Livrée', 'Setif'),
+(7, '2026-05-05', 'En cours', 'Batna'),
+(8, '2026-05-05', 'Livrée', 'Bejaia'),
+(9, '2026-05-06', 'Livrée', 'Tlemcen'),
+(10, '2026-05-06', 'En cours', 'Djelfa');
+
+-- VÉRIFICATION
+SELECT 'MaisonElegance database ready with simple passwords!' AS Message;
+SHOW TABLES;
+
+USE MaisonElegance;
+
+-- i10 (Hyundai) - Red with black roof
+UPDATE DETAILS_CAR SET couleur = 'Rouge Bicolore / Toit Noir' WHERE id_product = 1;
+
+-- Picanto (Kia) - Sage green / grey-green
+UPDATE DETAILS_CAR SET couleur = 'Vert Sauge Métallisé' WHERE id_product = 2;
+
+-- Corolla (Toyota) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir Profond' WHERE id_product = 3;
+
+-- C-Class (Mercedes) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir Obsidienne' WHERE id_product = 4;
+
+-- Tucson (Hyundai) - Grey / Silver
+UPDATE DETAILS_CAR SET couleur = 'Gris Titane Métallisé' WHERE id_product = 5;
+
+-- X5 (BMW) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir Saphir' WHERE id_product = 6;
+
+-- Hilux (Toyota) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir Attitude' WHERE id_product = 7;
+
+-- Ranger (Ford) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir Agate' WHERE id_product = 8;
+
+-- S-Class (Mercedes) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir Obsidienne' WHERE id_product = 9;
+
+-- 7 Series (BMW) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir Impérial' WHERE id_product = 10;
+
+-- 911 (Porsche) - Dark Red / Carmine
+UPDATE DETAILS_CAR SET couleur = 'Rouge Carmin / Bordeaux' WHERE id_product = 11;
+
+-- R8 (Audi) - Grey / Silver
+UPDATE DETAILS_CAR SET couleur = 'Gris Nardo Métallisé' WHERE id_product = 12;
+
+-- Mustang 1969 (Ford) - Red with black hood
+UPDATE DETAILS_CAR SET couleur = 'Rouge Classique / Capot Noir' WHERE id_product = 13;
+
+-- E-Type 1961 (Jaguar) - Black
+UPDATE DETAILS_CAR SET couleur = 'Noir British' WHERE id_product = 14;
